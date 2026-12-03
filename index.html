@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Khám phá bún bò Huế, lẩu thả Phan Thiết và cơm gà Tam Kỳ – ba hương vị đặc sắc của ẩm thực Việt Nam.">
+  <title>Hương Vị Ẩm Thực Việt Nam</title>
+  <style>
+    :root {
+      --cream: #fff8ed;
+      --paper: #fffdf8;
+      --brown: #4b2e22;
+      --orange: #c65d2e;
+      --gold: #e6ad52;
+      --muted: #76665d;
+      --green: #526b4b;
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--brown); background: var(--cream); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    header { min-height: 620px; color: white; background: linear-gradient(90deg, rgba(38,22,15,.83), rgba(38,22,15,.28)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1800&q=85') center/cover; }
+    nav { max-width: 1150px; margin: auto; padding: 22px 5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: 1px; font-size: 19px; }
+    .brand span { color: #ffd38a; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+    nav a:hover { color: #ffd38a; }
+    .hero { max-width: 1150px; margin: auto; padding: 105px 5% 125px; }
+    .eyebrow { color: #ffd38a; text-transform: uppercase; letter-spacing: 3px; font-size: 12px; font-weight: bold; }
+    h1 { max-width: 700px; font-family: Georgia, serif; font-size: clamp(42px, 7vw, 76px); line-height: 1.08; margin: 18px 0; }
+    .hero p { max-width: 570px; color: #f8e9dc; font-size: 17px; }
+    .button { display: inline-block; margin-top: 18px; padding: 12px 23px; background: var(--gold); color: #382116; border-radius: 30px; font-weight: bold; }
+    .button:hover { background: #ffd38a; transform: translateY(-2px); }
+    main { max-width: 1150px; margin: auto; padding: 65px 5%; }
+    section { scroll-margin-top: 25px; margin-bottom: 78px; }
+    .section-heading { text-align: center; margin-bottom: 34px; }
+    .section-heading .eyebrow { color: var(--orange); }
+    h2 { font-family: Georgia, serif; font-size: clamp(29px, 4vw, 42px); line-height: 1.2; margin: 8px 0 12px; }
+    .section-heading p { color: var(--muted); max-width: 680px; margin: auto; }
+    .food-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 23px; }
+    .food-card { background: var(--paper); border-radius: 17px; overflow: hidden; box-shadow: 0 8px 28px rgba(74,43,26,.08); transition: .2s; }
+    .food-card:hover { transform: translateY(-5px); }
+    .food-card img { width: 100%; height: 225px; object-fit: cover; display: block; background: #ead9c7; }
+    .card-content { padding: 21px; }
+    .tag { color: var(--orange); font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; font-weight: bold; }
+    h3 { font-family: Georgia, serif; font-size: 23px; margin: 7px 0; }
+    .card-content p { color: var(--muted); margin: 8px 0 15px; }
+    .read-more { color: var(--orange); font-weight: bold; font-size: 14px; }
+    .dish-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; margin: 55px 0; }
+    .dish-detail:nth-of-type(even) .dish-photo { order: 2; }
+    .dish-photo { width: 100%; height: 350px; object-fit: cover; border-radius: 18px; box-shadow: 0 12px 30px rgba(74,43,26,.12); }
+    .dish-copy p { color: var(--muted); }
+    .dish-copy h3 { font-size: 29px; }
+    .fact { padding: 12px 16px; background: #f5eadb; border-left: 4px solid var(--gold); border-radius: 5px; margin-top: 16px; }
+    .video-wrap { background: #3c281e; padding: 28px; border-radius: 20px; color: white; }
+    .video-wrap p { color: #ead9c7; }
+    .video-frame { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 12px; background: #211710; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .form-box { background: var(--paper); padding: 28px; border-radius: 18px; box-shadow: 0 8px 28px rgba(74,43,26,.08); }
+    .form-box iframe { width: 100%; min-height: 700px; border: 0; }
+    .form-note { background: #fff1d9; border-radius: 9px; padding: 13px 16px; color: #70411f; font-size: 14px; }
+    footer { background: #352219; color: #f7eadd; padding: 38px 5%; text-align: center; }
+    footer p { margin: 6px 0; color: #d9c4b3; font-size: 14px; }
+    .footer-title { color: #ffd38a; font-family: Georgia, serif; font-size: 23px; font-weight: bold; }
+    @media (max-width: 800px) {
+      .food-grid { grid-template-columns: 1fr 1fr; }
+      .dish-detail { grid-template-columns: 1fr; }
+      .dish-detail:nth-of-type(even) .dish-photo { order: 0; }
+      nav { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .food-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 75px; }
+      header { min-height: 570px; }
+      .video-wrap, .form-box { padding: 17px; }
+      nav ul { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+<header id="top">
+  <nav>
+    <a class="brand" href="#top">ẨM THỰC <span>VIỆT</span></a>
+    <ul>
+      <li><a href="#gioi-thieu">Giới thiệu</a></li>
+      <li><a href="#mon-an">Ba món ăn</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#cam-nhan">Cảm nhận</a></li>
+    </ul>
+  </nav>
+  <div class="hero">
+    <div class="eyebrow">Hành trình khám phá hương vị</div>
+    <h1>Mỗi món ăn,<br>một câu chuyện Việt.</h1>
+    <p>Từ cố đô Huế mộng mơ, vùng biển Phan Thiết đầy nắng đến đất Quảng thân thương – cùng khám phá ba món ăn mang đậm dấu ấn quê hương.</p>
+    <a class="button" href="#mon-an">Khám phá ngay ↓</a>
+  </div>
+</header>
+
+<main>
+  <section id="gioi-thieu">
+    <div class="section-heading">
+      <div class="eyebrow">Ẩm thực và văn hóa</div>
+      <h2>Hương vị làm nên bản sắc</h2>
+      <p>Ẩm thực Việt Nam không chỉ hấp dẫn bởi nguyên liệu và cách chế biến mà còn chứa đựng nét văn hóa, phong tục và tình cảm của mỗi vùng miền.</p>
+    </div>
+  </section>
+
+  <section id="mon-an">
+    <div class="section-heading">
+      <div class="eyebrow">Ba điểm đến – ba hương vị</div>
+      <h2>Những món ngon đặc sắc</h2>
+      <p>Mỗi món ăn đều có nguyên liệu, cách thưởng thức và nét đặc trưng riêng, góp phần tạo nên sự phong phú của ẩm thực Việt.</p>
+    </div>
+    <div class="food-grid">
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=85" alt="Tô mì nước nóng với rau thơm">
+        <div class="card-content">
+          <div class="tag">Thừa Thiên Huế</div>
+          <h3>Bún bò Huế</h3>
+          <p>Nước dùng đậm đà, thơm mùi sả, kết hợp với thịt bò, giò heo và rau sống.</p>
+          <a class="read-more" href="#bun-bo">Tìm hiểu món ăn →</a>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Món ăn nhiều rau củ và nguyên liệu tươi">
+        <div class="card-content">
+          <div class="tag">Phan Thiết – Bình Thuận</div>
+          <h3>Lẩu thả Phan Thiết</h3>
+          <p>Sự kết hợp hài hòa của cá, rau, trứng, thịt và nước chấm đậm vị.</p>
+          <a class="read-more" href="#lau-tha">Tìm hiểu món ăn →</a>
+        </div>
+      </article>
+      <article class="food-card">
+        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=85" alt="Món cơm cùng thịt gà">
+        <div class="card-content">
+          <div class="tag">Tam Kỳ – Quảng Nam</div>
+          <h3>Cơm gà Tam Kỳ</h3>
+          <p>Cơm vàng thơm, thịt gà chắc ngọt, ăn cùng rau răm và nước mắm chua ngọt.</p>
+          <a class="read-more" href="#com-ga">Tìm hiểu món ăn →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-label="Thông tin chi tiết về ba món ăn">
+    <div class="dish-detail" id="bun-bo">
+      <img class="dish-photo" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1100&q=85" alt="Món bún nước Việt Nam">
+      <div class="dish-copy">
+        <div class="eyebrow">01 · Cố đô Huế</div>
+        <h3>Bún bò Huế – Đậm đà hương vị miền Trung</h3>
+        <p>Bún bò Huế là món ăn nổi tiếng của cố đô. Một tô bún thường có sợi bún to, nước dùng nấu từ xương với sả và các gia vị đặc trưng, ăn kèm thịt bò, giò heo, chả và rau sống.</p>
+        <p>Điểm hấp dẫn của món ăn nằm ở nước dùng đậm đà, thơm, có vị cay nhẹ và sự kết hợp phong phú của các nguyên liệu.</p>
+        <div class="fact"><strong>Nét đặc trưng:</strong> Hương sả thơm, nước dùng đậm vị và màu sắc hấp dẫn.</div>
+      </div>
+    </div>
+
+    <div class="dish-detail" id="lau-tha">
+      <img class="dish-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="Các nguyên liệu tươi được bày biện">
+      <div class="dish-copy">
+        <div class="eyebrow">02 · Thành phố biển Phan Thiết</div>
+        <h3>Lẩu thả – Sắc màu ẩm thực miền biển</h3>
+        <p>Lẩu thả là đặc sản gắn với Phan Thiết, Bình Thuận. Món ăn thường có cá tươi, thịt luộc, trứng chiên thái sợi, rau và các loại nguyên liệu được bày riêng thành từng phần đẹp mắt.</p>
+        <p>Khi thưởng thức, thực khách kết hợp các nguyên liệu với bún và nước dùng hoặc nước chấm đặc trưng. Cách trình bày nhiều màu sắc khiến món ăn vừa ngon miệng vừa hấp dẫn về thị giác.</p>
+        <div class="fact"><strong>Nét đặc trưng:</strong> Nguyên liệu đa dạng, trình bày như những cánh hoa nhiều màu sắc.</div>
+      </div>
+    </div>
+
+    <div class="dish-detail" id="com-ga">
+      <img class="dish-photo" src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1100&q=85" alt="Cơm và món gà">
+      <div class="dish-copy">
+        <div class="eyebrow">03 · Đất Quảng Nam</div>
+        <h3>Cơm gà Tam Kỳ – Mộc mạc mà khó quên</h3>
+        <p>Cơm gà Tam Kỳ là món ăn nổi tiếng của Quảng Nam. Cơm thường được nấu với nước luộc gà và một chút gia vị tạo màu vàng đẹp mắt. Thịt gà ta được luộc hoặc xé, giữ độ dai ngọt tự nhiên.</p>
+        <p>Món ăn thường được dùng cùng hành tây, rau răm, dưa chua và nước mắm pha. Sự kết hợp đơn giản nhưng hài hòa tạo nên hương vị đặc trưng của đất Quảng.</p>
+        <div class="fact"><strong>Nét đặc trưng:</strong> Hạt cơm vàng thơm, thịt gà dai ngọt và rau ăn kèm tươi mát.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="section-heading">
+      <div class="eyebrow">Cùng xem và khám phá</div>
+      <h2>Video về ẩm thực Việt Nam</h2>
+      <p>Một video ngắn sẽ giúp trang web sinh động hơn và mang đến góc nhìn trực quan về văn hóa ẩm thực.</p>
+    </div>
+    <div class="video-wrap">
+      <h3>Khám phá những món ngon Việt Nam</h3>
+      <p>Thay mã video bên dưới bằng video YouTube phù hợp về ba món ăn.</p>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Video giới thiệu ẩm thực Việt Nam" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="cam-nhan">
+    <div class="section-heading">
+      <div class="eyebrow">Chia sẻ ý kiến của bạn</div>
+      <h2>Bạn yêu thích món ăn nào?</h2>
+      <p>Hãy trả lời biểu mẫu bên dưới để chia sẻ cảm nhận và lựa chọn của bạn về ba món ăn.</p>
+    </div>
+    <div class="form-box">
+      <div class="form-note"><strong>Lưu ý khi hoàn thiện:</strong> Tạo biểu mẫu trong Google Forms với ít nhất 4 dạng câu hỏi, sau đó thay YOUR_GOOGLE_FORM_ID trong đường dẫn iframe bên dưới bằng mã biểu mẫu của bạn.</div>
+      <iframe src="https://docs.google.com/forms/d/e/YOUR_GOOGLE_FORM_ID/viewform?embedded=true" title="Biểu mẫu cảm nhận về ẩm thực Việt Nam" loading="lazy">Đang tải biểu mẫu…</iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-title">Hương Vị Ẩm Thực Việt Nam</div>
+  <p>Khám phá nét đẹp văn hóa qua từng món ăn đặc sản ba miền.</p>
+  <p>© 2026 · Trang web phục vụ mục đích học tập.</p>
+  <p>Liên hệ: thucviet@example.com</p>
+  <p><a href="#top">Quay lại đầu trang ↑</a></p>
+</footer>
+</body>
+</html>
